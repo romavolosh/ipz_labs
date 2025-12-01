@@ -1,0 +1,59 @@
+@startuml
+class org.second_task.Main {
++ {static} void main(String[])
+}
+
+abstract class org.second_task.FileSystemItem {
+# String name
++ String getName()
++ {abstract}int getSize()
+}
+
+
+interface org.example.Image {
+~ String getPixelColor(int,int)
+}
+
+class org.second_task.Folder {
+- List<FileSystemItem> children
++ void add(FileSystemItem)
++ void remove(FileSystemItem)
++ int getSize()
+}
+
+
+class org.second_task.File {
+- int size
++ int getSize()
+}
+
+
+class org.example.ImageProxy {
+- RealImage realImage
+- String filename
+- int width
+- int height
+- int x1
+- boolean checkAccess(int,int)
++ String getPixelColor(int,int)
+}
+
+
+class org.example.Main {
++ {static} void main(String[])
+}
+
+class org.example.RealImage {
+- String filename
+- String[][] pixels
++ String getPixelColor(int,int)
+}
+
+
+
+
+org.second_task.FileSystemItem <|-- org.second_task.Folder
+org.second_task.FileSystemItem <|-- org.second_task.File
+org.example.Image <|.. org.example.ImageProxy
+org.example.Image <|.. org.example.RealImage
+@enduml

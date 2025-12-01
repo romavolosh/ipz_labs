@@ -1,0 +1,55 @@
+@startuml
+interface example.I_B {
+~ void methodA()
+~ void methodB()
+}
+
+class example.Main {
++ {static} void main(String[])
+}
+
+class example.Class2 {
+- int field
+- Class1 class1Reference
++ void methodA()
++ void methodB()
++ double method(String)
+}
+
+
+class Main {
++ {static} void main(String[])
+}
+
+interface example.I_A {
+~ void methodA()
+}
+
+interface example.I_C {
+~ void methodC()
+}
+
+class example.Class1 {
+- String field
++ void methodA()
++ String method(int)
+}
+
+
+class example.Class3 {
+- boolean field
+- Class2 class2Component
++ void methodA()
++ void methodC()
++ void method(long)
+}
+
+
+
+
+example.I_A <|-- example.I_B
+example.I_B <|.. example.Class2
+example.I_A <|-- example.I_C
+example.I_A <|.. example.Class1
+example.I_C <|.. example.Class3
+@enduml

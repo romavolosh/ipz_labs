@@ -1,0 +1,77 @@
+@startuml
+class org.task2.SelectionSortStrategy {
++ void sort(int[],boolean)
+}
+
+class org.task1.Main {
++ {static} void main(String[])
+}
+
+interface org.task1.WeatherObserver {
+~ void update(double,double,String)
+}
+
+class org.task2.QuickSortStrategy {
++ void sort(int[],boolean)
+- void quickSort(int[],int,int,boolean)
+- int partition(int[],int,int,boolean)
+}
+
+class org.task2.Main {
++ {static} void main(String[])
+}
+
+class org.task1.WeatherStation {
+- List<WeatherObserver> observers
+- double temperature
+- double humidity
+- String skyCondition
++ void addObserver(WeatherObserver)
++ void removeObserver(WeatherObserver)
++ void setWeatherData(double,double,String)
+- void notifyObservers()
+}
+
+
+class org.task1.WeatherArchive {
++ void update(double,double,String)
+}
+
+class org.task2.BubbleSortStrategy {
++ void sort(int[],boolean)
+}
+
+class org.task2.IntArray {
+- int[] data
+- SortStrategy strategy
+- boolean ascending
++ void setStrategy(SortStrategy)
++ void setAscending(boolean)
++ void sort()
++ void print()
+}
+
+
+class org.task1.SmartHomeSystem {
++ void update(double,double,String)
+}
+
+class org.task1.WeatherApp {
+- String userName
++ void update(double,double,String)
+}
+
+
+interface org.task2.SortStrategy {
+~ void sort(int[],boolean)
+}
+
+
+
+org.task2.SortStrategy <|.. org.task2.SelectionSortStrategy
+org.task2.SortStrategy <|.. org.task2.QuickSortStrategy
+org.task1.WeatherObserver <|.. org.task1.WeatherArchive
+org.task2.SortStrategy <|.. org.task2.BubbleSortStrategy
+org.task1.WeatherObserver <|.. org.task1.SmartHomeSystem
+org.task1.WeatherObserver <|.. org.task1.WeatherApp
+@enduml

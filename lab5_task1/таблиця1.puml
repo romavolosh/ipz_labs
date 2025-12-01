@@ -1,0 +1,137 @@
+@startuml
+interface org.task1.UniversityElement {
+~ void accept(UniversityVisitor)
+}
+
+class org.task1.Department {
+- String name
+- List<UniversityElement> elements
++ void addElement(UniversityElement)
++ List<UniversityElement> getElements()
++ String getName()
++ void accept(UniversityVisitor)
+}
+
+
+class org.task1.SalarySumVisitor {
+- double totalSalary
++ void visit(Student)
++ void visit(Teacher)
++ void visit(Department)
++ void visit(University)
++ double getTotalSalary()
+}
+
+
+class org.task2.ClosedState {
++ void open(TCPConnection)
++ void close(TCPConnection)
++ void send(TCPConnection,String)
++ void receive(TCPConnection)
+}
+
+class org.task1.DisplayStructureVisitor {
+- int indentLevel
+- String getIndent()
++ void visit(Student)
++ void visit(Teacher)
++ void visit(Department)
++ void visit(University)
+}
+
+
+class org.task1.University {
+- String name
+- List<UniversityElement> elements
++ void addElement(UniversityElement)
++ List<UniversityElement> getElements()
++ String getName()
++ void accept(UniversityVisitor)
+}
+
+
+class org.task1.Main {
++ {static} void main(String[])
+}
+
+class org.task2.EstablishedState {
++ void open(TCPConnection)
++ void close(TCPConnection)
++ void send(TCPConnection,String)
++ void receive(TCPConnection)
+}
+
+interface org.task1.UniversityVisitor {
+~ void visit(Student)
+~ void visit(Teacher)
+~ void visit(Department)
+~ void visit(University)
+}
+
+interface org.task2.ConnectionState {
+~ void open(TCPConnection)
+~ void close(TCPConnection)
+~ void send(TCPConnection,String)
+~ void receive(TCPConnection)
+}
+
+class org.task2.Main {
++ {static} void main(String[])
+}
+
+class org.task1.StudentCountVisitor {
+- int count
++ void visit(Student)
++ void visit(Teacher)
++ void visit(Department)
++ void visit(University)
++ int getStudentCount()
+}
+
+
+class org.task2.ListeningState {
++ void open(TCPConnection)
++ void close(TCPConnection)
++ void send(TCPConnection,String)
++ void receive(TCPConnection)
+}
+
+class org.task1.Student {
+- String name
++ String getName()
++ void accept(UniversityVisitor)
+}
+
+
+class org.task1.Teacher {
+- String name
+- double salary
++ String getName()
++ double getSalary()
++ void accept(UniversityVisitor)
+}
+
+
+class org.task2.TCPConnection {
+- ConnectionState state
++ void setState(ConnectionState)
++ void open()
++ void close()
++ void send(String)
++ void receive()
+}
+
+
+
+
+org.task1.UniversityElement <|.. org.task1.Department
+org.task1.UniversityVisitor <|.. org.task1.SalarySumVisitor
+org.task2.ConnectionState <|.. org.task2.ClosedState
+org.task1.UniversityVisitor <|.. org.task1.DisplayStructureVisitor
+org.task1.UniversityElement <|.. org.task1.University
+org.task2.ConnectionState <|.. org.task2.EstablishedState
+org.task1.UniversityVisitor <|.. org.task1.StudentCountVisitor
+org.task2.ConnectionState <|.. org.task2.ListeningState
+org.task1.UniversityElement <|.. org.task1.Student
+org.task1.UniversityElement <|.. org.task1.Teacher
+@enduml

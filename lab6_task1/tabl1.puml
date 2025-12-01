@@ -1,0 +1,79 @@
+@startuml
+interface org.task2.IntegerList {
+~ void add(Integer)
+~ Integer get(int)
+~ boolean remove(Integer)
+~ int size()
+~ Iterator createIterator()
+}
+
+class org.task1.Main {
++ {static} void main(String[])
+}
+
+class org.task2.Main {
++ {static} void main(String[])
+}
+
+interface org.task1.GameElement {
+~ GameElement clone()
+~ GameElement deepClone()
+~ void setName(String)
+~ String getName()
+~ void display(String)
+}
+
+class org.task1.GameComposite {
+- String name
+- List<GameElement> children
++ void addElement(GameElement)
++ List<GameElement> getChildren()
++ GameElement clone()
++ GameElement deepClone()
++ void setName(String)
++ String getName()
++ void display(String)
+}
+
+
+class org.task1.GameUnit {
+- String name
++ GameElement clone()
++ GameElement deepClone()
++ void setName(String)
++ String getName()
++ void display(String)
+}
+
+
+class org.task2.OrderedIntegerList {
+- List<Integer> elements
++ void add(Integer)
++ Integer get(int)
++ boolean remove(Integer)
++ int size()
++ Iterator createIterator()
+}
+
+
+class org.task2.OrderedIterator {
+- OrderedIntegerList list
+- int currentPosition
++ boolean hasNext()
++ Integer next()
+}
+
+
+interface org.task2.Iterator {
+~ boolean hasNext()
+~ Integer next()
+}
+
+
+
+org.task1.Cloneable <|-- org.task1.GameElement
+org.task1.GameElement <|.. org.task1.GameComposite
+org.task1.GameElement <|.. org.task1.GameUnit
+org.task2.IntegerList <|.. org.task2.OrderedIntegerList
+org.task2.Iterator <|.. org.task2.OrderedIterator
+@enduml
